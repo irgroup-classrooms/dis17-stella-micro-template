@@ -35,6 +35,9 @@ api:
         200:
           description: Indexing finished.
           example: Indexing done!
+        404:
+          description: Collection file not found.
+          example: Collection file not found. Check the COLLECTION_PATH environment variable.
         500:
           description: Indexing failed.
           example: Indexing failed due to an internal error.

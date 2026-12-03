@@ -63,6 +63,7 @@ app = FastAPI(
 
 es_client = Elasticsearch(os.environ.get("ELASTICSEARCH_URL", "http://localhost:9200"))
 ES_INDEX_NAME = os.environ.get("INDEX_NAME", "products")
+ES_COLLECTION_PATH = os.environ.get("COLLECTION_PATH", "data/collection.trec")
 
 
 @app.get("/", include_in_schema=False)
@@ -86,6 +87,12 @@ def index() -> PlainTextResponse:
         raise HTTPException(
             status_code=503,
             detail="Elasticsearch is not reachable. Check the URL in the environment variables.",
+        )
+
+    if not os.path.exists(ES_COLLECTION_PATH):
+        raise HTTPException(
+            status_code=404,
+            detail="Collection file not found. Check the COLLECTION_PATH environment variable.",
         )
 
     # TODO: Implement the actual indexing logic here.
