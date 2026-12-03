@@ -41,6 +41,7 @@ You are free to add new files and dependencies to [`requirements.txt`](./require
    | --- | --- | --- |
    | `ELASTICSEARCH_URL` | `http://localhost:9200` | Address of the Elasticsearch instance. |
    | `INDEX_NAME` | `products` | Name of the index used by the service. |
+   | `COLLECTION_PATH` | `data/collection.trec` | Path to the TREC collection file. |
 
 5. Start the search engine service: `python app.py`
 
