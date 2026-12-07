@@ -111,7 +111,7 @@ def retrieve(
     b_online: Annotated[
         bool,
         Query(description="If true, return SERP for online search.", examples=[True]),
-    ] = False,
+    ] = True,
 ) -> RetrievalResponse | RunRetrievalResponse:
     """Retrieves ranked results for a query."""
     if not es_client.ping():
