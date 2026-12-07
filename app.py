@@ -61,7 +61,13 @@ app = FastAPI(
     openapi_url=config["docs"]["openapi_json"],
 )
 
-es_client = Elasticsearch(os.environ.get("ELASTICSEARCH_URL", "http://localhost:9200"))
+API_KEY = os.environ.get("ELASTICSEARCH_API_KEY")
+ES_URL = os.environ.get("ELASTICSEARCH_URL", "http://localhost:9200")
+if API_KEY:
+    es_client = Elasticsearch(ES_URL, headers={"X-API-Key": API_KEY})
+else:
+    es_client = Elasticsearch(ES_URL)
+    
 ES_INDEX_NAME = os.environ.get("INDEX_NAME", "products")
 ES_COLLECTION_PATH = os.environ.get("COLLECTION_PATH", "data/collection.trec")
 
