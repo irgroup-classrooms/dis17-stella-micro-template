@@ -108,6 +108,45 @@ Where:
   - `score` is the score of the document for this query (can be any float).
   - `run_tag` is a string that identifies the run.
 
+## Access to dense index
+
+### Dense index
+
+The index is built by encoding the product descriptions (or titles if not available) from `collection.trec` into dense vectors using the model `sentence-transformers/all-MiniLM-L6-v2`. The dense vectors are stored in an Elasticsearch index and retrieval is performed using the default cosine similarity.
+
+```mermaid
+flowchart LR
+    A[collection.trec] -->|Products| B{Description available?}
+    B -->|Yes| C[Encode description]
+    B -->|No| D[Encode title]
+    M[all-MiniLM-L6-v2] -.-> C & D
+    C & D --> E[Dense vector + ID]
+    E --> F[(Elasticsearch)]
+```
+
+### Retrieve document from dense index
+
+An API endpoint is available to retrieve documents from the dense index:
+
+  - `POST /retrieve`: Accepts a query and returns the top-k most relevant products. The output contains the doc id and score for each product retrieved.  
+
+The mapping of the product id to its title, description, and metadata is left to the user.
+
+Example request:
+
+```bash
+curl -X POST "https://dis17-dense-retrieval.service.kitegg.hs-mainz.de/retrieve" -H "Content-Type: application/json" -d '{"query": "wireless headphones", "top_k": 5}'
+```
+
+Returns:
+
+```json
+[{"docid":"1094291","score":0.8562502},{"docid":"951114","score":0.8381997},{"docid":"61812","score":0.8358346},{"docid":"125461","score":0.8323401},{"docid":"1311291","score":0.832196}]
+```
+
+> [!CAUTION]
+> To send the request to the API, you need to be connected to the university's VPN.
+
 ## Questions and Troubleshooting
 
 If you have any questions or issues, you can ask on the course's discussion forum. Make sure to provide a detailed description of the problem, including the steps to reproduce it, any error messages, and your environment (OS, Python version, Elasticsearch version, etc.). You can also reach out by email but replies may take longer.
