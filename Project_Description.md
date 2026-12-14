@@ -24,4 +24,5 @@ Your team is tasked with investigating common reasons for poor search performanc
 
   * Documentation of your investigation, proposed solutions, and evaluation results (i.e., lab book and final presentation slides)
   * Run files for the different search engine configurations you implemented
+  * Implementation for your search engines
   * Relevance judgments and log data for the held-out queries
